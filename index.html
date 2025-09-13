@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт Катеньке</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .magic-btn {
+    /* Предыдущие стили */
+    margin: 0 10px; /* Убрали margin: 10px; для центрирования */
+}
+
+/* Новый стиль для выравнивания кнопок */
+.d-flex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mb-2 {
+    margin-bottom: 10px;
+}
+        .magic-btn {
+            transition: all 0.3s;
+            padding: 15px 30px;
+            border-radius: 25px;
+            background: #FFB6C1;
+            border: none;
+            margin: 10px;
+            font-family: 'Arial', sans-serif;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .wish-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 182, 193, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+        }
+
+        .wish-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.5s;
+            margin: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); }
+            to { transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 24px;
+            color: #87CEEB;
+        }
+
+        .wish-text {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #2F4F4F;
+            margin: 20px 0;
+        }
+
+        .mountain-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="text-center py-5">
+        <h1 class="mb-4"> Красота!!!! 🏔️</h1>
+           <img width="128px" src="img/photo_4_2025-09-13_23-02-40.jpg" alt="вид " class="img-fluid mb-4" style="max-width: 300 px;">
+            <img width="128px" src="img/photo_5_2025-09-13_23-02-40.jpg" alt="вид" class="img-fluid mb-4"style="max-width: 300 px;">
+            <img width="128px" src="img/photo_6_2025-09-13_23-02-40.jpg" alt="вид" class="img-fluid mb-4"style="max-width: 300 px;">
+            <img width="128px" src="img/photo_7_2025-09-13_23-02-40.jpg" alt="вид" class="img-fluid mb-4"style="max-width: 300 px;">
+            <img width="128px" src="img/photo_8_2025-09-13_23-02-40.jpg" alt="вид" class="img-fluid mb-4"style="max-width: 300 px;">
+            <img width="128px" src="img/photo_9_2025-09-13_23-02-40.jpg" alt="вид" class="img-fluid mb-4"style="max-width: 300 px;">
+            <img width="128px" src="img/photo_10_2025-09-13_23-02-40.jpg" alt="вид" class="img-fluid mb-4"style="max-width: 300 px;">
+    <div>        
+        <button class="magic-btn mb-2" id="surpriseBtn">🎁</button>
+        <button class="magic-btn" id="congratsBtn">💌</button>
+    </div>
+    </div>
+
+    <div class="wish-overlay" id="wishOverlay">
+        <div class="wish-card">
+            <span class="close-btn" onclick="closeWish()">×</span>
+            <div class="mountain-icon">🏔️</div>
+            <div class="wish-text" id="wishContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const wishes = {
+            surprise: [
+                "Да, эти горы красивые, но куда им до твоей красоты!?",
+                "Ты просто самая красивая и просто очень приятная",
+                "Катя топчиииик"
+            ],
+            congrats: [
+                "Не ругайся, я сам решил себя этим занять",
+                "Пускай тебя не грызёт совесть - мой выбор",
+                "Ты мне очень нравишься, жду встречи"
+            ]
+        };
+
+        function showWish(type) {
+            const overlay = document.getElementById('wishOverlay');
+            const content = document.getElementById('wishContent');
+            const messages = wishes[type];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            content.innerHTML = randomMessage;
+            overlay.style.display = 'flex';
+        }
+
+        function closeWish() {
+            document.getElementById('wishOverlay').style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('surpriseBtn').addEventListener('click', () => showWish('surprise'));
+
+document.getElementById('congratsBtn').addEventListener('click', () => showWish('congrats'));
+            
+            document.getElementById('wishOverlay').addEventListener('click', (e) => {
+                if(e.target === document.getElementById('wishOverlay')) {
+                    closeWish();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
